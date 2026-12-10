@@ -41,6 +41,7 @@ export const journalImpactFactors: Record<string, string> = {
   "Materials Characterization": "6.2",
   "Scripta Materialia": "5.9",
   "Materials Today Communications": "4.9",
+  "Journal of Materials Engineering and Performance": "2.6",
   "Metals and Materials International": "4.5",
   "Korean Journal of Metals and Materials": "1.4",
   "Journal of Magnetics": "0.6",
@@ -48,13 +49,14 @@ export const journalImpactFactors: Record<string, string> = {
 
 // 학술지별 JCR 분위(Q1~Q4). 여러 분야에 걸친 학술지는 가장 높은 분위를 적는다.
 // SCIE가 아닌 국내 학술지는 "KCI"로 적는다. 값을 넣으면 논문 목록에 표시됨
-// (JCR 2025 기준, 2026년 10월 Clarivate JCR 에서 확인. 매년 6월 JCR이 새로 나오면 IF·분야 순위와 함께 고친다)
+// (JCR 2025 기준, 2026년 10월 Clarivate JCR 에서 확인, JMEP는 12월 확인. 매년 6월 JCR이 새로 나오면 IF·분야 순위와 함께 고친다)
 export const journalQuartiles: Record<string, string> = {
   "Journal of Materials Research and Technology": "Q1",
   "Materials Characterization": "Q1",
   "Scripta Materialia": "Q1",
   "Metals and Materials International": "Q1",
   "Materials Today Communications": "Q2",
+  "Journal of Materials Engineering and Performance": "Q3",
   "Korean Journal of Metals and Materials": "Q3",
   "Journal of Magnetics": "Q4",
   "Journal of the Korean Magnetics Society": "KCI",
@@ -73,6 +75,7 @@ export const journalRanks: Record<string, { rank: number; total: number; categor
   "Scripta Materialia": { rank: 14, total: 97, category: "Metallurgy & Metallurgical Engineering", percentile: 86.1 },
   "Metals and Materials International": { rank: 21, total: 97, category: "Metallurgy & Metallurgical Engineering", percentile: 78.9 },
   "Materials Today Communications": { rank: 179, total: 473, category: "Materials Science, Multidisciplinary", percentile: 62.3 },
+  "Journal of Materials Engineering and Performance": { rank: 312, total: 473, category: "Materials Science, Multidisciplinary", percentile: 34.1 },
   "Korean Journal of Metals and Materials": { rank: 64, total: 97, category: "Metallurgy & Metallurgical Engineering", percentile: 34.5 },
   "Journal of Magnetics": { rank: 451, total: 473, category: "Materials Science, Multidisciplinary", percentile: 4.8 },
 };
