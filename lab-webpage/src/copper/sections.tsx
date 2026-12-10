@@ -776,6 +776,7 @@ export const JOURNAL_SHORT: Record<string, string> = {
   "Journal of the Korean Magnetics Society": "JKMS",
   "Journal of the Korean Society for Heat Treatment": "KSHT",
   "Corrosion Science and Technology": "CST",
+  "Journal of Materials Engineering and Performance": "JMEP",
   "Journal of Magnetics": "J. Magn.",
 };
 export const journalShort = (j: string) => JOURNAL_SHORT[j] || j;

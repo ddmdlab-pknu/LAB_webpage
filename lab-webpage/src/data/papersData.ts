@@ -24,6 +24,8 @@ export const labMemberNames: string[] = [
   "오지은",
   "HyeonAh Kim",
   "김현아",
+  "Jiwon Shin",
+  "신지원",
   "Minsu Sung",
   "성민수",
   "EunSu Ko",
@@ -85,6 +87,18 @@ export function top10(journal: string) {
 export const publicationsData: PublicationItem[] = [
   // 2026
   {
+    id: "2026-sung-ksht",
+    year: "2026",
+    title: "Conditional Flow Matching 기반 극박 무방향성 전기강판의 소둔 조건별 물리적으로 타당한 B-H 곡선 생성",
+    journal: "Journal of the Korean Society for Heat Treatment",
+    authors: ["Minsu Sung", "Jiwon Shin", "SeMin Park*"],
+    link: "https://doi.org/10.12656/jksht.2026.39.6.404", // 39권 6호, 2026.11.24 게재 승인
+    abstract:
+      "Motor core design requires B-H loops at speed-dependent frequencies and flux densities, yet measuring them for every annealing condition is costly. A generative model for unmeasured conditions is therefore needed, but previous ones produced loops point- or branch-wise without guaranteeing physical validity. The proposed CFM-PS generates each loop at once as 40 values with shared branch endpoints using conditional flow matching and refines them by projection and initial-noise sharing. Evaluation used 1,003 loops of 78 vacuum-annealed (800~1,100°C) 0.1 mm Fe-0.61Si-0.34Al (wt%) specimens. All CFM-PS loops were closed, unlike point-wise ones. CFM-PS achieved a monotonicity (fraction of non-decreasing ascending-branch steps) of 0.957 (measured: 0.964), a branch-crossing ratio of 0.15%, and a loss-order agreement (fraction of adjacent condition pairs with larger loss at higher frequency or amplitude) of 97.9%. Projection and noise sharing improved these from 0.829, 1.61%, and 89.8%, respectively. At similar monotonicity, the CFM-PS energy score (distributional difference from measurement) was approximately one-third that of penalty-based training. Augmentation with generated loops did not reduce core-loss prediction error; in a diagnostic, the augmentation-induced error increase vanished only when the vertical half-width was replaced by measurement. CFM-PS is expected to generate physically valid curves for untested conditions.",
+    keywords: ["Non-oriented electrical steel", "Annealing", "B-H loop", "Conditional flow matching", "Physics-constrained generative model"],
+    firstPage: "/images/papers/2026-sung-ksht-first-page.jpg",
+  },
+  {
     id: "2026-ha-jmrt",
     year: "2026",
     title:
@@ -96,6 +110,19 @@ export const publicationsData: PublicationItem[] = [
     abstract:
       "The core loss of non-oriented electrical steel (NOES) governs motor core efficiency, and the conditions that minimize it depend on the operating frequency because the loss-component contributions change with frequency. The search space of reinforcement learning (RL) was constrained metallurgically by separating the first and final annealing temperature ranges at 800 °C, and a frequency-conditioned policy trained over 50–1000 Hz was used to find conditions that lower core loss while limiting flux density reduction. Surrogate models (TabPFN) predicting the Bertotti loss separation coefficients and B₅₀ were trained on data from 161 processing conditions of a 0.63 wt% Si–0.36 wt% Al NOES, and the reward minimized the standardized core loss at 1.0 T while penalizing the reduction in B₅₀. The measured core loss and B₅₀ differed from the predictions by 3–7% and 2–7%, respectively, at the three frequencies (50, 400, 1000 Hz). With the 400 Hz data held out, the recommendation was similar to that obtained with all six frequencies (variable differences ≤11.1%; same rounded predictions), with 11% lower predicted core loss than the lowest-loss training condition within the search range and B₅₀ within 2% of the highest. The average grain size decreased from 129.2 μm at 50 Hz to 59.6 μm at 1000 Hz and the texture changed from cube-type components to γ-fiber; the policy thus selected coarse grains where hysteresis loss dominates and thin, fine-grained sheets where eddy-current and anomalous losses prevail. The approach enables frequency-specific process design without re-optimization and is reusable via the reward.",
     firstPage: "/images/papers/2026-ha-jmrt-first-page.png",
+  },
+  {
+    id: "2026-kim-jmep",
+    year: "2026",
+    title:
+      "Effect of Additional Cold Rolling and Hierarchical Two-Stage Annealing on Crystallographic Texture Evolution in Fe-1.05 wt.% Si Non-oriented Electrical Steel",
+    journal: "Journal of Materials Engineering and Performance",
+    authors: ["HyeonAh Kim", "Semin Park*"],
+    link: "https://doi.org/10.1007/s11665-026-15612-1", // 2026.10.10 게재 승인
+    abstract:
+      "This study systematically investigates how additional cold rolling combined with hierarchical two-stage annealing governs the microstructural and crystallographic texture evolution of 1.05 wt.% Si non-oriented electrical steel (NOES). The objective is to identify processing routes that optimize the texture factor (TF = Vλ/Vγ), a relative texture descriptor defined herein to quantify the suppression of the detrimental γ-fiber (<111>∥ND) and the promotion of the λ-fiber (<100>∥ND) during recrystallization. Seven processing variables (sheet thickness, first/second heating rates, and the temperatures and soaking times of the first and second annealing stages) were varied independently around a fixed reference condition, yielding 34 specimens. The largest TF (0.2500) was obtained at a final cold-rolled thickness of 0.33 mm (λ-fiber 7.0%, γ-fiber 28.0%). Rapid heating, with optimal rates of 20 °C/min for the 1st annealing and 30 °C/min for the 2nd annealing, promoted stored energy retention and suppressed the γ-fiber. Among the second annealing variables, a temperature of 600 °C yielded the highest TF (0.2330), while a 40 min soaking time provided the strongest γ-fiber suppression within the soaking time series and limited the {223}<110> fraction to 26.1%. These results establish processing guidelines for texture engineering in ultra-thin NOES. Direct magnetic validation (B50, core loss) of the proposed texture descriptor is identified as essential follow-up work.",
+    keywords: ["Electrical steels", "Electron microscopy", "Heat treatment", "Modeling and simulation", "Rolling", "Steel"],
+    firstPage: "/images/papers/2026-kim-jmep-first-page.jpg",
   },
   {
     id: "2026-yu-mtc",

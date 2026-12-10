@@ -10,6 +10,13 @@ export const newsData: NewsItem[] = [
   // 2026
 
   {
+    date: "2026.11.24",
+    comments:
+      "성민수·신지원 학생의 'Conditional Flow Matching 기반 극박 무방향성 전기강판의 소둔 조건별 물리적으로 타당한 B-H 곡선 생성' 논문이 열처리공학회지(39권 6호)에 게재되었습니다. 축하합니다!",
+    category: "Publication",
+    img: "/images/papers/2026-sung-ksht-first-page.jpg",
+  },
+  {
     date: "2026.11.06",
     comments:
       "박세민 교수가 ICIMC 2026(International Conference on Innovative Materials Corrosion 2026, 서울 올림픽파크텔)에서 'Multimodal AI-Guided Aluminum Surface Diffusion of Electrical Steel: Simultaneous High-Frequency Iron-Loss Reduction, Weld-Free Lamination Bonding, and Corrosion Resistance'를 구두 발표하였습니다.",
@@ -35,6 +42,13 @@ export const newsData: NewsItem[] = [
       "고규소(6.5% Si) 광폭 전기강판 및 xEV 전비 향상 기술개발 국책과제 1차년도 과제 진도 점검 워크숍(2026.10.21~22, 울산 타니베이호텔)에서 박세민 교수가 국립부경대학교의 개발 진행 현황을 발표하였습니다. 포스코, RIST, 한국생산기술연구원, 한국금속재료연구조합, 울산대학교 등 참여기관이 함께 연구 성과를 공유하고 전기자동차·영구자석 기술 동향을 논의하였습니다.",
     category: "Conference",
     img: "/images/2026_xEV_workshop_group.jpg",
+  },
+  {
+    date: "2026.10.10",
+    comments:
+      "김현아 학생의 'Effect of Additional Cold Rolling and Hierarchical Two-Stage Annealing on Crystallographic Texture Evolution in Fe-1.05 wt.% Si Non-oriented Electrical Steel' 논문이 Journal of Materials Engineering and Performance에 게재되었습니다. 축하합니다!",
+    category: "Publication",
+    img: "/images/papers/2026-kim-jmep-first-page.jpg",
   },
   {
     date: "2026.10.01",

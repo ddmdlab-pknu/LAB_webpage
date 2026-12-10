@@ -11,6 +11,22 @@ export type Banner = {
 
 export const banners: Banner[] = [
   {
+    label: "논문",
+    date: "2026.11.24",
+    title: "성민수·신지원 · 조건부 흐름 매칭으로 극박 전기강판 B-H 곡선 생성, 열처리공학회지 게재",
+    to: "/project/PublishedPapers/2026-sung-ksht",
+    img: "/images/papers/2026-sung-ksht-first-page.jpg",
+    until: "2027-01-31",
+  },
+  {
+    label: "논문",
+    date: "2026.10.10",
+    title: "김현아 · 추가 냉간압연과 2단 소둔에 따른 무방향성 전기강판 집합조직, JMEP 게재",
+    to: "/project/PublishedPapers/2026-kim-jmep",
+    img: "/images/papers/2026-kim-jmep-first-page.jpg",
+    until: "2027-01-31",
+  },
+  {
     label: "학회 발표",
     date: "2026.11.06",
     title: "박세민 교수, ICIMC 2026에서 다중모달 AI 기반 전기강판 Al 표면 확산 연구 구두 발표",
