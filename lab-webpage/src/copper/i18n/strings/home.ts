@@ -7,9 +7,9 @@ export const HOME: Row[] = [
   ["설계하는 연구실", "with data", "設計する研究室", "mit Daten"],
   [
     "국립부경대학교 DDMD Lab(Data Driven Material Design Lab)은 자성 재료와 집합조직을 계산하고 학습해, 실험 전에 소재를 설계합니다.",
-    "DDMD Lab (Data Driven Material Design Lab) at Pukyong National University computes and learns magnetic materials and crystallographic texture to design materials before the experiment.",
+    "DDMD Lab (Data Driven Material Design Lab) at Pukyong National University computes and models magnetic materials and crystallographic texture to design materials before the experiment.",
     "国立釜慶大学校 DDMD Lab(Data Driven Material Design Lab)は、磁性材料と集合組織を計算・学習し、実験の前に素材を設計します。",
-    "Das DDMD Lab (Data Driven Material Design Lab) der Pukyong National University berechnet und lernt magnetische Werkstoffe und Texturen, um Werkstoffe schon vor dem Experiment zu entwerfen.",
+    "Das DDMD Lab (Data Driven Material Design Lab) der Pukyong National University berechnet und modelliert magnetische Werkstoffe und Texturen, um Werkstoffe schon vor dem Experiment zu entwerfen.",
   ],
   ["연구 둘러보기", "Explore our research", "研究を見る", "Forschung entdecken"],
   [
@@ -122,6 +122,8 @@ export const HOME: Row[] = [
   ["이 브라우저에서는 입체 모형을 그릴 수 없습니다", "This browser cannot display the 3D model", "このブラウザでは立体モデルを表示できません", "Dieser Browser kann das 3D-Modell nicht anzeigen"],
 
   // 실험실 입체 모형
+  ["실험실을 돌려 보세요.", "Turn the|lab around.", "実験室を|回してみてください。", "Drehen Sie|das Labor."],
+  ["표면 처리 · 분석실도 돌려 보세요.", "Turn the surface|treatment room, too.", "表面処理・分析室も|回してみてください。", "Drehen Sie auch den|Oberflächen- und Analyseraum."],
   ["실험실을", "Turn the", "実験室を", "Drehen Sie"],
   ["돌려 보세요.", "lab around.", "回してみてください。", "das Labor."],
   ["사진을 보고 대략 만든 입체 모형입니다.", "A rough 3D model built from photographs.", "写真をもとに大まかに作った立体モデルです。", "Ein grobes 3D-Modell nach Fotos."],
@@ -211,7 +213,7 @@ export const HOME: Row[] = [
     "적은 실험 데이터로도 학습하도록 생성 모델로 데이터를 늘리고, 베이지안 최적화와 설명 가능한 AI로 다음 실험 조건을 고릅니다.",
     "We augment data with generative models so that models learn from few experiments, and choose the next experimental conditions with Bayesian optimization and explainable AI.",
     "少ない実験データでも学習できるよう生成モデルでデータを増やし、ベイズ最適化と説明可能なAIで次の実験条件を選びます。",
-    "Generative Modelle vermehren die Daten, damit auch aus wenigen Versuchen gelernt werden kann; Bayes'sche Optimierung und erklärbare KI wählen die nächsten Versuchsbedingungen.",
+    "Generative Modelle erweitern die Daten, damit auch aus wenigen Versuchen gelernt werden kann; Bayes'sche Optimierung und erklärbare KI wählen die nächsten Versuchsbedingungen.",
   ],
   ["Fe-Si 판재에서 결정립이 자라는 3차원 시뮬레이션. 결정 방위를 색으로 표시", "3D simulation of grain growth in Fe-Si sheet, with crystal orientation in color", "Fe-Si板材で結晶粒が成長する3次元シミュレーション。結晶方位を色で表示", "3D-Simulation des Kornwachstums in Fe-Si-Blech, Kristallorientierung farbig"],
   ["시뮬레이션", "Simulation", "シミュレーション", "Simulation"],

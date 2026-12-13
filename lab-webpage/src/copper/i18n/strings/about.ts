@@ -53,7 +53,7 @@ export const ABOUT: Row[] = [
   ["POSCO 기술연구원", "POSCO Technical Research Laboratories", "POSCO 技術研究院", "POSCO Technical Research Laboratories"],
   ["수석연구원", "Senior Principal Researcher", "首席研究員", "Leitender Forscher"],
   ["POSTECH 철강·에너지소재대학원", "POSTECH Graduate Institute of Ferrous & Energy Materials Technology", "POSTECH 鉄鋼・エネルギー素材大学院", "POSTECH Graduate Institute of Ferrous & Energy Materials Technology"],
-  ["공학박사 · 지도교수 구양모", "Ph.D. in Engineering · advisor: Prof. Yang Mo Koo", "工学博士 · 指導教員 ク・ヤンモ", "Dr.-Ing. · Betreuer: Prof. Yang Mo Koo"],
+  ["공학박사 · 지도교수 구양모", "Ph.D. in Engineering · advisor: Prof. Yang Mo Koo", "工学博士 · 指導教員 ク・ヤンモ", "Ph.D. · Betreuer: Prof. Yang Mo Koo"],
   ["공학석사", "M.S. in Engineering", "工学修士", "M.Sc. (Ingenieurwesen)"],
   ["POSTECH 신소재공학과", "POSTECH Department of Materials Science and Engineering", "POSTECH 新素材工学科", "POSTECH Department of Materials Science and Engineering"],
   ["공학사", "B.S. in Engineering", "工学士", "B.Sc. (Ingenieurwesen)"],

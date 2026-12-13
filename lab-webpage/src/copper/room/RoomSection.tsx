@@ -1,6 +1,7 @@
 // 홈 "실험실을 돌려 보세요" 구역. 무거운 3D 부분(three.js)은 화면 가까이 와야 내려받는다.
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { useMedia } from "../sections";
+import { useLang, useT } from "../i18n";
 import { roomById, RoomId } from "./data";
 
 const Lab3D = lazy(() => import("./Lab3D"));
@@ -9,6 +10,12 @@ type Props = { first?: RoomId; id?: string; title?: [string, string] };
 
 // 방마다 구역 하나. 같은 화면에 둘을 두면 각각 따로 그린다
 export default function RoomSection({ first = "materials", id = "room", title = ["실험실을", "돌려 보세요."] }: Props) {
+  // 두 줄 제목은 통째로 번역한다 ("|" 가 줄바꿈). 사전에 없으면 줄마다 번역
+  const t = useT();
+  const lang = useLang();
+  const whole = title.join(" ");
+  const tr = t(whole);
+  const lines = lang !== "ko" && tr !== whole ? tr.split("|") : title;
   const room = first;
   const [sel, setSel] = useState<string | null>(null);
   const [near, setNear] = useState(false);
@@ -43,9 +50,9 @@ export default function RoomSection({ first = "materials", id = "room", title = 
       <div className="wrap">
         <div className="rm-head">
           <h2 className="h">
-            {title[0]}
+            {lines[0]}
             <br />
-            {title[1]}
+            {lines[1]}
           </h2>
           <p className="body">
             사진을 보고 대략 만든 입체 모형입니다. {touch ? "옆으로 밀어" : "끌어서"} 돌려 보고, 장비 이름을 누르면 그 자리로 다가갑니다.

@@ -573,6 +573,7 @@ export function LoopSection() {
 
 /* ---------- 지도교수 소개와 경력 ---------- */
 export function PIBlock({ full = false }: { full?: boolean }) {
+  const lang = useLang();
   return (
     <>
       <div className="pi-panel">
@@ -588,9 +589,10 @@ export function PIBlock({ full = false }: { full?: boolean }) {
         </div>
         <div className="pi-right">
           <div className="who">
+            {/* 다른 말 페이지에서는 영문 이름만 (번역하면 같은 이름이 두 번 보인다) */}
             <b>
-              {piProfile.nameKo}
-              <small>{piProfile.nameEn}</small>
+              {lang === "ko" ? piProfile.nameKo : piProfile.nameEn}
+              {lang === "ko" && <small>{piProfile.nameEn}</small>}
             </b>
             <p>{piProfile.position}</p>
           </div>

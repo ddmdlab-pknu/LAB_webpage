@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { PageHead, groupOf, krName, enName } from "../ui";
+import { useLang } from "../i18n";
 import { masters, undergraduates, alumni, Member } from "../../data/membersData";
 
 const SECTIONS: { key: string; ko: string; members: Member[] }[] = [
@@ -9,6 +10,7 @@ const SECTIONS: { key: string; ko: string; members: Member[] }[] = [
 ];
 
 function Members() {
+  const lang = useLang();
   const [tab, setTab] = useState(SECTIONS[0].key);
   const sec = SECTIONS.find((s) => s.key === tab)!;
   return (
@@ -32,7 +34,7 @@ function Members() {
               <div>
                 <b>
                   {krName(m.name)}
-                  <small>{enName(m.name)}</small>
+                  {lang === "ko" && <small>{enName(m.name)}</small>}
                 </b>
                 <dl>
                   <dt>Course</dt>
