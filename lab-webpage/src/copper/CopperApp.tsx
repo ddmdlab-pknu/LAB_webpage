@@ -22,6 +22,7 @@ import LabGame from "./pages/LabGame";
 import JoinUs from "./pages/JoinUs";
 import TvPromo from "./pages/TvPromo";
 import "./tv.css";
+import { Lang, LangProvider, splitLang, splitTokens, translateTree, useDomTranslate } from "./i18n";
 
 // 글꼴: Pretendard 한 가지 (한글·라틴 모두, SIL OFL). public/fonts/pretendard 에 두고 쓰는 글자 묶음만 내려받는다
 const FONT_URL = "/fonts/pretendard/pretendardvariable-dynamic-subset.css";
@@ -57,14 +58,14 @@ const PARTS =
   ".body, .statement, .chart, .plate, .tabs, .kit, .rm-stage, .rm-list, .gs-fig, .cells, .ix-list, .ix-frame, .rc-track, .rc-nav, .acc, .pi-left, .pi-right, .career > *, .ptile, .st-head > a, .photos, .team-copy .btns, .roster, .ncard, .nl-item, .tile, .eq-card, .prow, .mcard, .gitem, .proj, .nrow, .joinbox, .map, .info, .phead p, .crumbs, .gs-copy .btns, .cap";
 
 // 제목의 글자 마디를 단어마다 가리개(wm)와 단어(wd)로 감싼다. 줄바꿈(br)과 안쪽 요소는 그대로 둔다
-function splitWords(h: HTMLElement) {
+function splitWords(h: HTMLElement, lang: Lang) {
   if (h.hasAttribute("data-words") || h.querySelector(".wd")) return;
   h.setAttribute("data-words", "");
   let n = 0;
   const walk = (node: Node) => {
     Array.from(node.childNodes).forEach((ch) => {
       if (ch.nodeType === Node.TEXT_NODE) {
-        const parts = (ch.textContent || "").split(/(\s+)/);
+        const parts = splitTokens(ch.textContent || "", lang);
         if (!parts.some((p) => p.trim())) return;
         const frag = document.createDocumentFragment();
         parts.forEach((p) => {
@@ -91,7 +92,7 @@ function splitWords(h: HTMLElement) {
   walk(h);
 }
 
-function useReveal() {
+function useReveal(lang: Lang) {
   const { pathname } = useLocation();
   useEffect(() => {
     const root = document.querySelector(".cu main");
@@ -116,8 +117,10 @@ function useReveal() {
     const prep = () =>
       root.querySelectorAll<HTMLElement>("section:not([data-rv]), header.phead:not([data-rv])").forEach((sec) => {
         sec.setAttribute("data-rv", "");
+        // 제목을 단어로 쪼개기 전에 먼저 번역한다 (쪼갠 뒤에는 단어 하나씩만 보인다)
+        if (lang !== "ko") translateTree(sec, lang);
         sec.querySelectorAll<HTMLElement>(HEADS).forEach((h) => {
-          if (!h.closest(".doc, .gt")) splitWords(h);
+          if (!h.closest(".doc, .gt")) splitWords(h, lang);
         });
         let i = 0;
         sec.querySelectorAll<HTMLElement>(PARTS).forEach((el) => {
@@ -135,7 +138,7 @@ function useReveal() {
       mo.disconnect();
       timers.forEach((t) => clearTimeout(t));
     };
-  }, [pathname]);
+  }, [pathname, lang]);
 }
 
 function ScrollToTop() {
@@ -154,9 +157,22 @@ function ScrollToTop() {
 }
 
 function CopperApp() {
+  const location = useLocation();
+  // /en, /ja, /de 로 시작하면 그 말로 보인다. 나머지 주소는 한국어 페이지와 같다
+  const { lang, rest } = splitLang(location.pathname);
+  return (
+    <LangProvider value={lang}>
+      <CopperInner key={lang} lang={lang} rest={rest} />
+    </LangProvider>
+  );
+}
+
+function CopperInner({ lang, rest }: { lang: ReturnType<typeof splitLang>["lang"]; rest: string }) {
+  const location = useLocation();
   useCopperDocument();
-  useReveal();
-  const { pathname } = useLocation();
+  useDomTranslate(lang);
+  useReveal(lang);
+  const pathname = rest;
   // 연구실 앞 TV 홍보 화면: 메뉴·바닥글 없이 전체 화면
   if (/^\/tv\/?$/i.test(pathname))
     return (
@@ -170,7 +186,7 @@ function CopperApp() {
       <ScrollToTop />
       <Nav />
       <main>
-        <Routes>
+        <Routes location={{ ...location, pathname }}>
           <Route path="/" element={<Home />} />
           <Route path="/about/Overview" element={<Overview />} />
           <Route path="/about/Pi" element={<Leader />} />

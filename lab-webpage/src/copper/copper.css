@@ -618,7 +618,7 @@
 .cu .prow .au { margin: 8px 0 0; font-size: var(--t-small); line-height: 1.5; }
 .cu .prow .jn { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .cu .prow .chip { background: var(--white); }
-.cu .prow .chip.q1 { background: var(--ink); }
+.cu .chip.q1.q1 { background: var(--ink); color: var(--white); } /* 흰 바탕 칸 안에서도 Q1·진행 중 표시가 보이게 */
 .cu .prow > i { font-style: normal; padding-right: 8px; }
 @media (max-width: 640px) { .cu .prow { grid-template-columns: 1fr; } .cu .prow > i { display: none; } }
 .cu .back { display: inline-flex; gap: 8px; font-size: var(--t-small); font-weight: 600; }

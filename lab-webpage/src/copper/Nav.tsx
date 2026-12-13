@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { LangSwitch, Link, usePath } from "./i18n";
 import { MENU } from "./ui";
 
 function Nav() {
-  const { pathname } = useLocation();
+  const pathname = usePath();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
 
@@ -37,6 +37,7 @@ function Nav() {
             </li>
           ))}
         </ul>
+        <LangSwitch className="lang" />
         <Link className="contact" to="/about/Location">
           Contact
         </Link>
@@ -51,6 +52,7 @@ function Nav() {
         </button>
       </nav>
       <div className="mnav" id="mnav" hidden={!open}>
+        <LangSwitch className="lang lang-m" full />
         {MENU.map((g) => (
           <section key={g.label}>
             <b>{g.label}</b>

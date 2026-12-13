@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "./i18n";
 
 // 바닥글: 연구실 이름을 블록으로 쌓아 크게 닫는다 (민트 바탕 = 자석의 S극, 바로 위 지원 안내의 분홍 = N극)
 const BLOCKS = [

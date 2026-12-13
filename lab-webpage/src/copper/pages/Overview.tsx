@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "../i18n";
 import { PageHead, groupOf } from "../ui";
 import { piProfile } from "../../data/piData";
 

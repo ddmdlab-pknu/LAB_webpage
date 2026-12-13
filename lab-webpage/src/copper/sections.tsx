@@ -1,6 +1,6 @@
 // 첫 화면과 하위 페이지가 같이 쓰는 큰 덩어리들
 import { CSSProperties, ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, splitTokens, useLang, useT } from "./i18n";
 import { JCR_YEAR, PublicationItem, journalImpactFactors, journalQuartiles, publicationsData as papers, top10 } from "../data/papersData";
 import { NewsItem } from "../data/newsData";
 import { career, honors, patentSummary, piProfile, piSelectedPapers } from "../data/piData";
@@ -23,18 +23,23 @@ export function useMedia(q: string) {
 
 // 단어마다 가리개(wm) 안에 넣어, 아래에서 차례로 떠오르게 한다. start: 앞 줄에서 이어지는 단어 번호
 export function Words({ text, start = 0 }: { text: string; start?: number }) {
+  // 단어마다 따로 감싸므로 번역은 문장 통째로 먼저 한다
+  const t = useT();
+  const lang = useLang();
+  let n = 0;
   return (
     <>
-      {text.split(" ").map((w, i) => (
-        <span key={i}>
-          {i > 0 && " "}
-          <span className="wm">
-            <span className="wd" style={{ "--w": start + i } as CSSProperties}>
+      {splitTokens(t(text), lang).map((w, i) =>
+        /^\s+$/.test(w) ? (
+          <span key={i}> </span>
+        ) : (
+          <span key={i} className="wm">
+            <span className="wd" style={{ "--w": start + n++ } as CSSProperties}>
               {w}
             </span>
           </span>
-        </span>
-      ))}
+        )
+      )}
     </>
   );
 }
@@ -52,6 +57,8 @@ export function Loop({ gif, label }: { gif: string; label: string }) {
 /* ---------- 스크롤하면 단어가 차례로 진해지는 문장 (사진 조각을 사이에 끼울 수 있음) ---------- */
 type Part = string | ReactNode;
 export function Statement({ parts, className = "statement" }: { parts: Part[]; className?: string }) {
+  const t = useT();
+  const lang = useLang();
   const ref = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -88,10 +95,7 @@ export function Statement({ parts, className = "statement" }: { parts: Part[]; c
     <p className={className} ref={ref}>
       {parts.map((part, pi) => {
         if (typeof part !== "string") return <span key={"n" + pi}>{part}</span>;
-        return part
-          .split(/(\s+)/)
-          .filter(Boolean)
-          .map((tk) =>
+        return splitTokens(t(part), lang).map((tk) =>
             /^\s+$/.test(tk) ? (
               tk
             ) : (

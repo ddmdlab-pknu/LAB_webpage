@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { Link, useLang, withLang } from "./i18n";
 import { banners, popup } from "../data/bannerData";
 
 const today = () => {
@@ -81,7 +82,9 @@ const hiddenToday = (id: string) => {
 // 첫 방문 팝업: 닫기, 오늘 하루 보지 않기, 자세히 보기
 export function NoticePopup() {
   const [open, setOpen] = useState(false);
-  const go = useNavigate();
+  const nav = useNavigate();
+  const lang = useLang();
+  const go = (to: string) => nav(withLang(to, lang));
   useEffect(() => {
     if (!popup || popup.until < today() || hiddenToday(popup.id)) return;
     const t = window.setTimeout(() => setOpen(true), 900);

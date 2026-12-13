@@ -1,6 +1,6 @@
 // 새 디자인 공용 조각들
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, usePath } from "./i18n";
 
 export interface MenuItem {
   label: string;
@@ -80,7 +80,7 @@ export function PageHead({
   ko?: string;
   group?: MenuGroup;
 }) {
-  const { pathname } = useLocation();
+  const pathname = usePath();
   return (
     <header className="phead">
       <div className="wrap">

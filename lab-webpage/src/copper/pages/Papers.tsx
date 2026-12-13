@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link } from "../i18n";
 import { PageHead, groupOf } from "../ui";
 import PaperAuthors from "../../components/PaperAuthors";
 import { publicationsData } from "../../data/papersData";

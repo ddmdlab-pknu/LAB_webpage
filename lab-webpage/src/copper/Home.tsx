@@ -1,5 +1,5 @@
 import { CSSProperties, useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { LangSwitch, Link, useLang, useT } from "./i18n";
 import { newsData } from "../data/newsData";
 import { publicationsData as papers } from "../data/papersData";
 import { alumni, masters, undergraduates } from "../data/membersData";
@@ -77,6 +77,7 @@ function Hero() {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <NoticeBanner mobile />
+          <LangSwitch className="lang lang-hero" full />
           <h1 className="display">
             <span className="hl">
               <Words text="데이터로 소재를" />
@@ -172,6 +173,7 @@ function LabStage() {
 }
 
 function Papers() {
+  const t = useT();
   const [a, b, c, d] = papers;
   return (
     <section className="band" id="papers">
@@ -184,7 +186,7 @@ function Papers() {
             최근 논문
           </h2>
           <Link className="ulink" to="/project/PublishedPapers">
-            전체 {papers.length}편 보기 →
+            {t("전체 {n}편 보기 →", { n: papers.length })}
           </Link>
         </div>
         {b && <PaperTile paper={b} className="t2" />}
@@ -196,12 +198,14 @@ function Papers() {
 }
 
 function Team() {
+  const t = useT();
+  const lang = useLang();
   const team = [
     { name: piProfile.nameKo, role: "지도교수", img: piProfile.photo, to: "/about/Pi" },
     ...masters.map((m) => ({ name: krName(m.name), role: "석사과정", img: m.profileImg, to: "/about/Members" })),
     ...undergraduates.map((m) => ({ name: krName(m.name), role: "학부연구생", img: m.profileImg, to: "/about/Members" })),
   ];
-  const alumniNames = alumni.map((x) => krName(x.name)).join("·");
+  const alumniNames = alumni.map((x) => t(krName(x.name))).join(lang === "ko" ? "·" : ", ");
   return (
     <section className="band" id="people">
       <div className="wrap">
@@ -217,8 +221,11 @@ function Team() {
               코드를 씁니다.
             </h2>
             <p className="body">
-              석사과정 {masters.length}명과 학부연구생 {undergraduates.length}명이 자성 소재 데이터, 시뮬레이션, AI 모델을 함께
-              다룹니다.{alumniNames && ` 졸업생: ${alumniNames}.`}
+              {t("석사과정 {m}명과 학부연구생 {u}명이 자성 소재 데이터, 시뮬레이션, AI 모델을 함께 다룹니다.", {
+                m: masters.length,
+                u: undergraduates.length,
+              })}
+              {alumniNames && " " + t("졸업생: {names}.", { names: alumniNames })}
             </p>
             <div className="btns">
               <Link className="btn" to="/about/Members">
@@ -249,6 +256,7 @@ function Team() {
 }
 
 function News() {
+  const t = useT();
   const items = newsData.slice(0, 6);
   return (
     <section className="band" id="news">
@@ -256,7 +264,7 @@ function News() {
         <div className="nl-head">
           <h2 className="h">The latest from DDMD Lab</h2>
           <Link className="ulink" to="/activities/News">
-            소식 {newsData.length}건 모두 보기 →
+            {t("소식 {n}건 모두 보기 →", { n: newsData.length })}
           </Link>
         </div>
         <ul className="ncards">
